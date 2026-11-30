@@ -44,7 +44,32 @@
 <h2>What is JSON?</h2>
 <p>JSON (JavaScript Object Notation) is a lightweight text format for structured data. It's the standard way web APIs exchange data, and it's used for configuration files such as <code>package.json</code>. It supports objects, arrays, strings, numbers, booleans (<code>true</code>/<code>false</code>) and <code>null</code>.</p>
 
+<h2>JSON data types at a glance</h2>
+<table>
+  <thead><tr><th>Type</th><th>Example</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>String</td><td><code>"hello"</code></td><td>Must use double quotes</td></tr>
+    <tr><td>Number</td><td><code>42</code>, <code>-3.14</code>, <code>1e6</code></td><td>No leading zeros, no <code>NaN</code> or <code>Infinity</code></td></tr>
+    <tr><td>Boolean</td><td><code>true</code>, <code>false</code></td><td>Lowercase only</td></tr>
+    <tr><td>Null</td><td><code>null</code></td><td>Lowercase only, and there's no <code>undefined</code></td></tr>
+    <tr><td>Array</td><td><code>[1, 2, 3]</code></td><td>Ordered list</td></tr>
+    <tr><td>Object</td><td><code>{"key": "value"}</code></td><td>Keys must be double-quoted strings</td></tr>
+  </tbody>
+</table>
+
+<h2>JSON vs JavaScript objects</h2>
+<p>JSON looks like JavaScript but is stricter. Code that works in a JavaScript file often fails as JSON because of single quotes, unquoted keys, trailing commas or comments. If you're pasting from code, those are the first things to check. Formats such as JSON5 and JSONC (used in some config files) allow comments, but standard JSON doesn't, so this validator reports them as errors.</p>
+
+<h2>Common uses</h2>
+<ul>
+  <li><strong>Debugging API responses:</strong> paste a minified response to read it, or find the exact spot where it's malformed.</li>
+  <li><strong>Editing config files</strong> such as <code>package.json</code>, <code>tsconfig.json</code> or VS Code settings.</li>
+  <li><strong>Making a smaller payload:</strong> minify JSON before embedding it in code or sending it over the network.</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Is my JSON sent to a server?</summary><p>No. Parsing and formatting use your browser's built-in JSON engine, so API keys, tokens and private data in your JSON stay on your device.</p></details>
 <details><summary>Can it handle large files?</summary><p>Yes. Files of several megabytes format in well under a second on modern devices.</p></details>
 <details><summary>What does "Sort keys" do?</summary><p>It orders every object's keys alphabetically, at all nesting levels. That makes two JSON documents much easier to compare.</p></details>
+<details><summary>Why did a very large number change after formatting?</summary><p>Formatting uses your browser's JSON engine, which stores numbers with about 15–17 significant digits. Whole numbers larger than 9,007,199,254,740,991, such as some database IDs, can lose precision and change slightly. APIs usually send such IDs as strings for this reason.</p></details>
+<details><summary>What happens to duplicate keys?</summary><p>JSON technically allows an object to repeat a key, but almost every program keeps only the last value. This formatter does the same, so the output contains only the last occurrence of a duplicated key.</p></details>

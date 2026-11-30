@@ -46,6 +46,23 @@
 <h2>Color contrast and accessibility</h2>
 <p>The contrast check shows how readable white or black text would be on your color, using the WCAG 2 contrast ratio. A ratio of at least <strong>4.5:1</strong> passes AA for normal text, and <strong>3:1</strong> passes for large text (24px+, or 19px+ bold). Good contrast makes your design readable for everyone, including people with low vision.</p>
 
+<h2>How the color formats work</h2>
+<ul>
+  <li><strong>RGB</strong> mixes red, green and blue light, each from 0 to 255. <code>rgb(0, 0, 0)</code> is black and <code>rgb(255, 255, 255)</code> is white. Screens make every color this way.</li>
+  <li><strong>HEX</strong> is the same RGB values written in hexadecimal: <code>#4F46E5</code> means red 4F (79), green 46 (70) and blue E5 (229). Short forms like <code>#F60</code> expand to <code>#FF6600</code>.</li>
+  <li><strong>HSL</strong> describes color the way people think about it: <strong>hue</strong> (0–360° around the color wheel), <strong>saturation</strong> (gray to vivid) and <strong>lightness</strong> (black to white). Changing only the lightness gives you lighter and darker versions of the same color.</li>
+</ul>
+
+<h2>Building a palette from one color</h2>
+<ol>
+  <li>Pick your main brand color, or grab it from your logo with <strong>Pick a color from an image</strong>.</li>
+  <li>Use the <strong>tints</strong> (lighter swatches) for backgrounds, highlights and hover states.</li>
+  <li>Use the <strong>shades</strong> (darker swatches) for text, borders and pressed buttons.</li>
+  <li>Check each text and background pair with the contrast ratio. Aim for at least 4.5:1 for body text.</li>
+</ol>
+<p>Tints and shades are made by mixing your color with white or black in even steps, so they keep the same hue while getting lighter or darker.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Is my image uploaded when I pick colors from it?</summary><p>No. The image is loaded into your browser only, and nothing is sent anywhere.</p></details>
 <details><summary>Why isn't "Pick from screen" showing?</summary><p>It uses the EyeDropper API, which is currently available in Chrome, Edge and Opera on desktop. On other browsers, take a screenshot and use "Pick a color from an image" instead.</p></details>
+<details><summary>Why does a picked color look slightly different from the original?</summary><p>Photos and compressed images contain many slightly different pixels, even in areas that look like one solid color. Each click picks the exact pixel under your pointer, so try a few spots, or pick from a PNG or the original logo file for exact brand colors.</p></details>

@@ -52,8 +52,32 @@
   </tbody>
 </table>
 
+<h2>Tips for the smallest possible file</h2>
+<ol>
+  <li><strong>Resize before you compress.</strong> Pixel dimensions matter more than quality settings. A 4000 × 3000 photo shown at 1200 px wide on a website carries more than ten times the pixels it needs. Set <strong>Max width</strong> to the largest size the image will actually be displayed at.</li>
+  <li><strong>Pick the right format.</strong> Photos compress best as WebP or JPG. Screenshots and graphics with large flat areas often stay smaller as PNG, or convert well to WebP.</li>
+  <li><strong>Lower the quality gradually.</strong> Start at 75%, then try 60%. Zoom in on faces, text and fine textures. Most people can't see a difference until somewhere below 60%.</li>
+  <li><strong>Don't compress the same JPG repeatedly.</strong> Every save at a lossy quality throws away a little more detail. Keep your original and always compress from it.</li>
+</ol>
+
+<h2>Lossy vs lossless compression</h2>
+<p><strong>Lossy</strong> formats (JPG, and WebP at quality below 100%) make files much smaller by discarding detail the eye is unlikely to notice. <strong>Lossless</strong> formats (PNG) keep every pixel exactly, so files are bigger. This tool uses your browser's built-in encoders, so JPG and WebP output is lossy, controlled by the quality slider, and PNG output is lossless.</p>
+
+<h2>Typical results</h2>
+<table>
+  <thead><tr><th>Starting image</th><th>Good settings</th><th>What to expect</th></tr></thead>
+  <tbody>
+    <tr><td>Phone photo (3–8 MB JPG)</td><td>JPG or WebP, 70–80%, max width 1920</td><td>Often under 1 MB, usually far less</td></tr>
+    <tr><td>Screenshot (PNG)</td><td>WebP, 80%</td><td>Usually much smaller than the PNG</td></tr>
+    <tr><td>Already-optimized web image</td><td>Any</td><td>Little or no saving, so the original is kept</td></tr>
+  </tbody>
+</table>
+<p>Results vary with the image: a photo full of fine detail, like leaves or gravel, compresses less than a smooth sky or a plain background.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Are my images uploaded to a server?</summary><p>No. Compression happens entirely inside your browser using the HTML5 canvas. Your images never leave your device, which also makes this tool fast and safe for private photos.</p></details>
 <details><summary>Why is my compressed PNG not smaller?</summary><p>PNG is a lossless format, so the quality slider has no effect on it. Choose WebP (keeps transparency) or JPG as the output format to dramatically shrink PNG files.</p></details>
 <details><summary>Will compression remove photo metadata?</summary><p>Yes. Re-encoding strips EXIF metadata such as camera model and GPS location, which is good for privacy when sharing photos online.</p></details>
 <details><summary>Is there a file size or number limit?</summary><p>There are no limits set by us. Very large images (50+ megapixels) depend on your device's memory, but typical photos compress in under a second.</p></details>
+<details><summary>Can I compress an image to an exact size, like under 100 KB?</summary><p>There's no target-size setting, but you can get there in a few tries. Set a max width (for example 1200 px), then lower the quality until the result shown is under your limit. Reducing the dimensions is the most effective way to hit small limits for forms and portals.</p></details>
+<details><summary>Does it work on iPhone and Android?</summary><p>Yes. On browsers that can't save WebP files, such as some versions of Safari, the WebP option is hidden and you can choose JPG instead.</p></details>

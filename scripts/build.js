@@ -2,6 +2,7 @@
 // No dependencies — run with `node scripts/build.js`.
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -12,6 +13,26 @@ const { categories, tools } = JSON.parse(fs.readFileSync(path.join(SRC, 'tools.j
 const year = new Date().getFullYear();
 const today = new Date().toISOString().slice(0, 10);
 const siteUrl = site.url.replace(/\/$/, '');
+
+// Date each source file was last committed, for the sitemap. Empty when git history is unavailable
+// or shallow (where every file would share one date), so no misleading date is written.
+const gitDates = (() => {
+  const dates = new Map();
+  try {
+    const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    if (git('rev-parse', '--is-shallow-repository').trim() !== 'false') return dates;
+    // Newest commits come first, so the first date seen for a file is its latest change.
+    let date = null;
+    for (const line of git('log', '--format=@%cs', '--name-only', '--', 'src').split('\n')) {
+      if (line.startsWith('@')) date = line.slice(1);
+      else if (line && !dates.has(line)) dates.set(line, date);
+    }
+  } catch {
+    dates.clear();
+  }
+  return dates;
+})();
+const lastmod = (files) => files.map((f) => gitDates.get(f)).filter(Boolean).sort().pop() || null;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -126,7 +147,7 @@ for (const f of ['favicon.svg', '_headers']) {
   if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
 
-const sitemap = [{ loc: '/', priority: '1.0' }];
+const sitemap = [{ loc: '/', priority: '1.0', date: lastmod(['src/tools.json']) }];
 
 // Home page
 const home = `
@@ -204,7 +225,7 @@ for (const t of tools) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   }));
-  sitemap.push({ loc: `/${t.slug}/`, priority: '0.9' });
+  sitemap.push({ loc: `/${t.slug}/`, priority: '0.9', date: lastmod([`src/tools/${t.slug}.html`]) });
 }
 
 // Static pages: first line is <!-- {"title": "...", "description": "..."} -->
@@ -223,12 +244,12 @@ for (const file of fs.readdirSync(path.join(SRC, 'pages'))) {
     body,
     noindex: is404,
   }));
-  if (!is404) sitemap.push({ loc: urlPath, priority: '0.3' });
+  if (!is404) sitemap.push({ loc: urlPath, priority: '0.3', date: lastmod([`src/pages/${file}`]) });
 }
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map((u) => `  <url><loc>${siteUrl}${u.loc}</loc><lastmod>${today}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}
+${sitemap.map((u) => `  <url><loc>${siteUrl}${u.loc}</loc>${u.date ? `<lastmod>${u.date}</lastmod>` : ''}<priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);

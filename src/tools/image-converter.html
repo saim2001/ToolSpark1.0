@@ -39,8 +39,29 @@
   <li><strong>SVG to PNG</strong> — turn a vector logo into an image you can paste anywhere.</li>
 </ul>
 
+<h2>Choosing the right format</h2>
+<table>
+  <thead><tr><th>You want to…</th><th>Convert to</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Open an image in any app or older software</td><td>JPG</td><td>Supported almost everywhere</td></tr>
+    <tr><td>Keep a transparent background</td><td>PNG or WebP</td><td>JPG has no transparency</td></tr>
+    <tr><td>Make a website load faster</td><td>WebP</td><td>Smaller files at the same visual quality</td></tr>
+    <tr><td>Edit an image several times</td><td>PNG</td><td>Lossless, so repeated saves don't degrade it</td></tr>
+    <tr><td>Use a logo in a document or slide</td><td>PNG</td><td>Crisp edges, keeps transparency</td></tr>
+  </tbody>
+</table>
+
+<h2>Things converting can't do</h2>
+<ul>
+  <li><strong>It can't restore lost quality.</strong> Converting a blurry or heavily compressed JPG to PNG gives you a bigger file that looks exactly the same.</li>
+  <li><strong>PNG files from photos are large.</strong> A photo saved as PNG is often several times bigger than the JPG it came from. That's expected, because PNG stores every pixel exactly.</li>
+  <li><strong>SVG becomes a fixed-size picture.</strong> When you convert an SVG to PNG or JPG, it's drawn at its own dimensions and is no longer infinitely scalable. Keep the SVG for anything that needs to scale.</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Can I convert HEIC photos from my iPhone?</summary><p>HEIC support depends on your browser. Safari can open HEIC files, so on a Mac or iPhone you can convert them to JPG here. Chrome and Firefox on Windows usually cannot read HEIC yet.</p></details>
 <details><summary>What happens to transparent backgrounds?</summary><p>PNG and WebP keep transparency. JPG doesn't support it, so transparent areas are filled with white.</p></details>
 <details><summary>Are animated GIFs supported?</summary><p>Only the first frame of an animated GIF is converted, since JPG and PNG are still-image formats.</p></details>
 <details><summary>Is it safe for private images?</summary><p>Yes. Conversion runs locally in your browser and nothing is uploaded to any server.</p></details>
+<details><summary>Why is there no WebP option on my phone?</summary><p>Some browsers, including some versions of Safari on iPhone and Mac, can open WebP images but can't create them. In that case we hide the WebP option so you never download a mislabelled file. JPG and PNG always work.</p></details>
+<details><summary>Can I convert many images at once?</summary><p>Yes. Add as many files as you like; each is converted to the format you choose. Changing the format or quality reconverts all of them, and <strong>Download all</strong> saves every file.</p></details>

@@ -41,7 +41,25 @@
   <li><strong>Show only changes</strong> hides long unchanged sections and keeps 3 lines of context around each change.</li>
 </ul>
 
+<h2>How to read the result</h2>
+<ul>
+  <li><strong>The two number columns</strong> are line numbers: the left one is the line in the original text, the right one is the line in the changed text.</li>
+  <li><strong>Red rows marked −</strong> exist only in the original, so they were removed or changed.</li>
+  <li><strong>Green rows marked +</strong> exist only in the changed text, so they were added or are the new version of a changed line.</li>
+  <li><strong>Darker highlights</strong> inside a line mark the exact words that differ, so a one-word edit in a long paragraph is easy to spot.</li>
+  <li><strong>"⋯ unchanged lines ⋯"</strong> collapses long stretches with no changes. Untick <strong>Show only changes</strong> to see everything.</li>
+</ul>
+
+<h2>Tips for accurate comparisons</h2>
+<ul>
+  <li><strong>Comparing Word or Google Docs files:</strong> copy the text from each document and paste it here. Formatting such as bold or fonts isn't compared, only the words.</li>
+  <li><strong>Paragraphs are compared as whole lines.</strong> If a paragraph was rewrapped, it shows as changed even when the words are the same. For prose, keep each paragraph on one line in both versions.</li>
+  <li><strong>Code with different indentation:</strong> turn on <strong>Ignore whitespace</strong> to hide changes that are only spaces or tabs.</li>
+  <li><strong>Lists in a different order</strong> show as many changes, because order matters in a diff. Sort both lists first with our <a href="/remove-duplicate-lines/">Remove Duplicate Lines</a> tool, which also has an A → Z option.</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Is my text sent to a server?</summary><p>No. The comparison runs in your browser, so confidential documents and code stay private.</p></details>
 <details><summary>How does the comparison work?</summary><p>It uses the Myers diff algorithm, the same approach used by Git, to find the smallest set of line insertions and deletions. Then it compares changed lines word by word.</p></details>
 <details><summary>How large can the texts be?</summary><p>Thousands of lines compare instantly. Very large inputs with many differences may take a few seconds.</p></details>
+<details><summary>Can I compare two PDF files?</summary><p>Not directly, but you can copy the text out of each PDF and paste it here. For scanned PDFs, where the text can't be selected, the text would need to be retyped or recognized first.</p></details>

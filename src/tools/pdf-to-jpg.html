@@ -50,8 +50,30 @@
   <li><strong>Create thumbnails or previews</strong> of reports, menus and brochures.</li>
 </ul>
 
+<h2>Image size at each resolution</h2>
+<p>The output size depends on the page size of your PDF. For a standard A4 page:</p>
+<table>
+  <thead><tr><th>Resolution</th><th>Approximate size (A4 page)</th><th>Good for</th></tr></thead>
+  <tbody>
+    <tr><td>72 DPI</td><td>595 × 842 px</td><td>Thumbnails, quick previews</td></tr>
+    <tr><td>150 DPI</td><td>1240 × 1754 px</td><td>Sharing, slides, reading on screen</td></tr>
+    <tr><td>300 DPI</td><td>2480 × 3508 px</td><td>Printing, zooming into small text</td></tr>
+  </tbody>
+</table>
+<p>Higher resolutions take longer and make larger files. For a long document, convert only the pages you need by typing them in the <strong>Pages</strong> box, for example <code>1-3, 7</code>.</p>
+
+<h2>Tips</h2>
+<ul>
+  <li><strong>Pages with lots of small text</strong> look sharpest as PNG at 150 DPI or above.</li>
+  <li><strong>Pages with photos</strong> are best as JPG, which keeps files much smaller.</li>
+  <li><strong>To post a page on social media,</strong> 150 DPI JPG is plenty. Most platforms shrink large images anyway.</li>
+  <li><strong>To make the images smaller afterwards,</strong> use the <a href="/image-compressor/">Image Compressor</a>.</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 <details><summary>JPG or PNG — which is better?</summary><p>JPG files are much smaller and ideal for pages with photos. PNG is lossless and keeps small text and thin lines crisp, but files are larger.</p></details>
 <details><summary>What DPI should I choose?</summary><p>72 DPI matches the PDF's on-screen size. 150 DPI doubles the detail and suits most uses. 300 DPI is print quality, but creates large files and takes longer for long documents.</p></details>
 <details><summary>Is my PDF uploaded?</summary><p>No. Pages are rendered by your browser using the open-source pdf.js engine, so your document stays on your device.</p></details>
 <details><summary>Can I convert images back to a PDF?</summary><p>Yes. Use our <a href="/image-to-pdf/">Image to PDF</a> tool.</p></details>
+<details><summary>Why does one page look different from the original?</summary><p>Pages are drawn by pdf.js, the PDF engine used in Firefox. Rarely, an unusual font or effect is drawn slightly differently than in Adobe Acrobat. If a page matters, compare it with the original before sending.</p></details>
+<details><summary>Can I convert a password-protected PDF?</summary><p>Not directly. Open the PDF with its password, save or print an unprotected copy, then convert that copy here.</p></details>

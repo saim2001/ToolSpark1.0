@@ -27,7 +27,7 @@ scripts/build.js        Wraps pages in the layout; writes sitemap.xml, robots.tx
 ## Adding a new tool
 
 1. Add an entry to `src/tools.json`.
-2. Create `src/tools/<slug>.html`: the tool UI, a `<!-- content -->` line, then 300+ words of helpful content (how-to, use cases, FAQ). This text is what ranks on Google.
+2. Create `src/tools/<slug>.html`: the tool UI, a `<!-- content -->` line, then 400+ words of helpful content (how-to, use cases, FAQ). This text is what ranks on Google.
 3. Create `src/assets/js/tools/<slug>.js`.
 
 The home page, footer, related-tools links and sitemap update automatically.

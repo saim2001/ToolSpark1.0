@@ -35,7 +35,33 @@
   <li><strong>File to Base64:</strong> drop a file to get a <code>data:</code> URL you can paste straight into an <code>&lt;img src&gt;</code> or CSS <code>url()</code>.</li>
 </ul>
 
+<h2>How Base64 works: a quick example</h2>
+<p>Base64 takes 3 bytes (24 bits) at a time and splits them into four 6-bit groups. Each group is a number from 0 to 63, which maps to one of the 64 characters. Encoding the word <code>Man</code>:</p>
+<table>
+  <thead><tr><th>Step</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Text</td><td><code>M a n</code></td></tr>
+    <tr><td>Bytes</td><td>77, 97, 110</td></tr>
+    <tr><td>Bits</td><td><code>01001101 01100001 01101110</code></td></tr>
+    <tr><td>6-bit groups</td><td>19, 22, 5, 46</td></tr>
+    <tr><td>Base64</td><td><code>TWFu</code></td></tr>
+  </tbody>
+</table>
+<p>When the input isn't a multiple of 3 bytes, <code>=</code> padding is added at the end, which is why many Base64 strings end in <code>=</code> or <code>==</code>.</p>
+
+<h2>Where you'll see Base64</h2>
+<ul>
+  <li><strong>Data URLs:</strong> small images embedded directly in HTML or CSS, like <code>data:image/png;base64,…</code>.</li>
+  <li><strong>Email attachments:</strong> files are Base64-encoded behind the scenes so they can travel as text.</li>
+  <li><strong>HTTP Basic authentication:</strong> the <code>username:password</code> header is Base64, which is why it must only be sent over HTTPS.</li>
+  <li><strong>JSON Web Tokens (JWT):</strong> the header and payload are URL-safe Base64, and you can decode them here to read them.</li>
+</ul>
+
+<h2>When not to embed files as Base64</h2>
+<p>Data URLs save a network request, but they're about 33% larger than the original file and can't be cached separately by the browser. Use them for small icons and images of a few kilobytes, and link to normal image files for anything larger.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>What is URL-safe Base64?</summary><p>Standard Base64 uses <code>+</code> and <code>/</code>, which have special meanings in URLs. URL-safe Base64 (RFC 4648 §5) replaces them with <code>-</code> and <code>_</code> and usually drops the <code>=</code> padding. JWT tokens use this variant.</p></details>
 <details><summary>Why is the Base64 output larger than the input?</summary><p>Base64 represents every 3 bytes with 4 characters, so encoded data is about 33% larger than the original.</p></details>
 <details><summary>Is my data uploaded?</summary><p>No. Encoding and decoding happen entirely in your browser.</p></details>
+<details><summary>Can I decode a Base64 image back into a file?</summary><p>This tool decodes Base64 to text. If the data is an image, its decoded bytes aren't readable text, and you'll see a message saying so. To view such an image, paste the full <code>data:image/…;base64,…</code> string into your browser's address bar.</p></details>

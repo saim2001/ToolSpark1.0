@@ -35,7 +35,30 @@
   <li>Phone scans where a few pages were captured in the wrong orientation.</li>
 </ul>
 
+<h2>Rotate all pages or just some</h2>
+<ul>
+  <li><strong>A whole document scanned the wrong way:</strong> click <strong>Rotate all right</strong> or <strong>Rotate all left</strong> once.</li>
+  <li><strong>A few sideways pages in an otherwise correct document:</strong> click just those pages. Each click turns a page 90° clockwise, so three clicks equal 90° counter-clockwise.</li>
+  <li><strong>Upside-down pages:</strong> click the page twice to turn it 180°.</li>
+  <li><strong>Changed your mind?</strong> <strong>Reset</strong> puts every page back to how it was in the original file.</li>
+</ul>
+<p>The previews show exactly how each page will look, so you can check everything before saving.</p>
+
+<h2>How PDF rotation works</h2>
+<p>Every page in a PDF has a rotation setting that tells the viewer how to display it. This tool changes that setting instead of redrawing the page. The result:</p>
+<ul>
+  <li><strong>No quality loss</strong>: text, images and vector graphics are untouched.</li>
+  <li><strong>Text stays selectable and searchable</strong>, and links keep working.</li>
+  <li><strong>The file size usually stays about the same</strong>, because nothing is re-compressed.</li>
+  <li><strong>It's permanent</strong>: the rotation is saved in the file, so it looks right in every PDF reader and when printed.</li>
+</ul>
+
+<h2>Rotating vs reordering</h2>
+<p>Rotation fixes the orientation of a page. To change the <em>order</em> of pages, use <a href="/split-pdf/">Split PDF</a> and type the pages in the order you want, for example <code>3, 1, 2</code>.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Does rotating affect quality?</summary><p>No. Rotation only changes the page's orientation setting. Text, images and links are untouched, and text stays selectable.</p></details>
 <details><summary>Is my PDF uploaded?</summary><p>No. Previews and rotation are handled in your browser, and your file never leaves your device.</p></details>
 <details><summary>Can I delete or reorder pages too?</summary><p>Yes. Use <a href="/split-pdf/">Split PDF</a> to extract or reorder pages, and <a href="/merge-pdf/">Merge PDF</a> to combine files.</p></details>
+<details><summary>Is my original file changed?</summary><p>No. Your original stays exactly as it was. The rotated version downloads as a new file with "-rotated" added to its name.</p></details>
+<details><summary>Can I rotate a page by 45°?</summary><p>No. PDF pages can only be rotated in 90° steps. To straighten a slightly tilted scan, fix the original image with <a href="/rotate-image/">Rotate Image</a>, then rebuild the PDF with <a href="/image-to-pdf/">Image to PDF</a>.</p></details>

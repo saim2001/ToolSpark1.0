@@ -47,6 +47,30 @@
   <li>Removing repeated entries from exported spreadsheet columns or log files.</li>
 </ul>
 
+<h2>Example</h2>
+<p>With <strong>Ignore case</strong> and <strong>Trim spaces</strong> turned on, this input:</p>
+<pre><code>apple
+Banana
+apple
+APPLE
+ banana
+cherry</code></pre>
+<p>becomes:</p>
+<pre><code>apple
+Banana
+cherry</code></pre>
+<p>The <strong>first</strong> occurrence of each line is kept, in its original position, and later repeats are removed.</p>
+
+<h2>Tips for common jobs</h2>
+<ul>
+  <li><strong>Email lists:</strong> turn on <strong>Ignore case</strong> and <strong>Trim spaces</strong>. Email services treat <code>Jane@Example.com</code> and <code>jane@example.com</code> as the same inbox, and stray spaces are common after copying from spreadsheets.</li>
+  <li><strong>Keyword lists:</strong> use <strong>Ignore case</strong> and sort <strong>A → Z</strong> to make the cleaned list easy to scan.</li>
+  <li><strong>Code, logs and data</strong> where capitals matter: leave <strong>Ignore case</strong> off, so <code>ID</code> and <code>id</code> are treated as different lines.</li>
+  <li><strong>From a spreadsheet:</strong> copy one column, paste it here, clean it, then paste the result back. Each cell becomes one line.</li>
+</ul>
+<p>Sorting uses natural order, so "item 2" comes before "item 10", and capital and small letters sort together.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>How many lines can it handle?</summary><p>Hundreds of thousands of lines are processed in a fraction of a second on most devices.</p></details>
 <details><summary>Is my data private?</summary><p>Yes. Everything runs locally in your browser and nothing you paste is uploaded.</p></details>
+<details><summary>Can I find which lines were duplicates?</summary><p>The summary shows how many lines were removed. To see exactly what changed, paste the original and the cleaned list into our <a href="/text-diff/">Text Compare</a> tool.</p></details>

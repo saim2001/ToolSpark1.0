@@ -35,7 +35,27 @@
   </tbody>
 </table>
 
+<h2>Naming conventions in programming</h2>
+<table>
+  <thead><tr><th>Language or context</th><th>Convention</th></tr></thead>
+  <tbody>
+    <tr><td>JavaScript and TypeScript</td><td><code>camelCase</code> variables and functions, <code>PascalCase</code> classes and components, <code>CONSTANT_CASE</code> constants</td></tr>
+    <tr><td>Python</td><td><code>snake_case</code> variables and functions, <code>PascalCase</code> classes, <code>CONSTANT_CASE</code> constants</td></tr>
+    <tr><td>Java, C# and Kotlin</td><td><code>camelCase</code> variables and methods (C# uses <code>PascalCase</code> for methods), <code>PascalCase</code> classes</td></tr>
+    <tr><td>CSS class names</td><td><code>kebab-case</code></td></tr>
+    <tr><td>URLs and file names</td><td><code>kebab-case</code></td></tr>
+    <tr><td>SQL tables and columns</td><td><code>snake_case</code></td></tr>
+    <tr><td>Environment variables</td><td><code>CONSTANT_CASE</code></td></tr>
+  </tbody>
+</table>
+<p>The code-style conversions split words at spaces, punctuation and existing capital letters, so <code>helloWorld</code>, <code>hello-world</code> and <code>Hello World</code> all convert cleanly to each other. Acronyms are handled too: <code>XMLParser</code> becomes <code>xml_parser</code> in snake_case.</p>
+
+<h2>Title Case vs Sentence case for headings</h2>
+<p><strong>Title Case</strong> ("How to Merge PDF Files in Seconds") is traditional for book titles, news headlines and many blogs. <strong>Sentence case</strong> ("How to merge PDF files in seconds") is common on modern websites and in apps, because it reads more naturally. Pick one style and use it consistently. Note that both conversions treat every word the same, so check names and acronyms like "PDF" or "iPhone" afterwards.</p>
+
 <h2>Frequently asked questions</h2>
 <details><summary>How does Title Case handle small words?</summary><p>Short words like "a", "and", "of", "the" and "in" stay lowercase unless they are the first or last word, following common headline style guides (AP and Chicago).</p></details>
 <details><summary>I typed with caps lock on by accident. How do I fix it?</summary><p>Click <strong>iNVERSE cASE</strong> to flip every letter, or <strong>Sentence case</strong> to rewrite it normally.</p></details>
 <details><summary>Is my text stored?</summary><p>No. Conversion happens instantly in your browser and nothing is sent to a server.</p></details>
+<details><summary>Does it work with accented letters and other alphabets?</summary><p>Yes. Conversion is Unicode-aware, so letters like é, ü and ñ, and alphabets such as Greek and Cyrillic, change case correctly.</p></details>
+<details><summary>Can I undo a conversion?</summary><p>Yes. Click <strong>Undo</strong> to go back one step, which is handy if a style changed names or acronyms you wanted to keep.</p></details>

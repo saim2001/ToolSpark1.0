@@ -38,7 +38,31 @@
 <h2>URL breakdown</h2>
 <p>When the input is a full URL, the tool splits it into protocol, host, path, query parameters and fragment, with every parameter decoded. That makes long tracking links, redirect URLs and API requests easy to read and debug.</p>
 
+<h2>Common percent-encodings</h2>
+<table>
+  <thead><tr><th>Character</th><th>Encoded</th><th>Why it needs encoding</th></tr></thead>
+  <tbody>
+    <tr><td>space</td><td><code>%20</code></td><td>Not allowed in URLs (forms may use <code>+</code>)</td></tr>
+    <tr><td><code>&amp;</code></td><td><code>%26</code></td><td>Separates query parameters</td></tr>
+    <tr><td><code>=</code></td><td><code>%3D</code></td><td>Separates a parameter's name from its value</td></tr>
+    <tr><td><code>?</code></td><td><code>%3F</code></td><td>Starts the query string</td></tr>
+    <tr><td><code>#</code></td><td><code>%23</code></td><td>Starts the fragment</td></tr>
+    <tr><td><code>/</code></td><td><code>%2F</code></td><td>Separates path segments</td></tr>
+    <tr><td><code>+</code></td><td><code>%2B</code></td><td>Can be read as a space in query strings</td></tr>
+    <tr><td><code>%</code></td><td><code>%25</code></td><td>Starts every encoded sequence</td></tr>
+  </tbody>
+</table>
+<p><strong>Encode component</strong> leaves only letters, digits and <code>- _ . ! ~ * ' ( )</code> unencoded. <strong>Encode full URL</strong> also keeps the characters that give a URL its structure, such as <code>: / ? # &amp; =</code>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Double encoding:</strong> encoding text that's already encoded turns <code>%20</code> into <code>%2520</code>. If you see <code>%25</code> followed by two characters, decode once.</li>
+  <li><strong>Encoding a whole URL as a component:</strong> this turns <code>https://</code> into <code>https%3A%2F%2F</code>, which only makes sense when the URL itself is a parameter value, such as a redirect link.</li>
+  <li><strong>Forgetting to encode values:</strong> a search term like <code>salt &amp; pepper</code> placed raw in <code>?q=</code> is cut off at the <code>&amp;</code>. Encode each value separately before building the URL.</li>
+</ul>
+
 <h2>Frequently asked questions</h2>
 <details><summary>Why does my decoded URL still contain %25?</summary><p><code>%25</code> is an encoded percent sign, which means the text was encoded twice. Click <strong>Decode</strong> again to decode the second layer.</p></details>
 <details><summary>When should I treat + as a space?</summary><p>HTML forms encode spaces as <code>+</code> in query strings (<code>application/x-www-form-urlencoded</code>). Tick the option when decoding form submissions or search URLs like <code>?q=hello+world</code>.</p></details>
 <details><summary>Is my data sent anywhere?</summary><p>No. Encoding and decoding happen in your browser.</p></details>
+<details><summary>Is URL encoding the same as Base64?</summary><p>No. URL encoding replaces only unsafe characters, so most text stays readable. Base64 turns everything into a different alphabet. Use our <a href="/base64-encoder-decoder/">Base64 tool</a> for that.</p></details>
