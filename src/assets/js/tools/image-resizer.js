@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, formatBytes, dropzone, loadImage, canEncode, canvasToBlob, drawToCanvas, renameExt, download, toast } = window.TS;
+  const { $, $$, formatBytes, dropzone, loadImage, canEncode, canvasToBlob, drawToCanvas, renameExt, download, toast, preset } = window.TS;
   const widthIn = $('#width');
   const heightIn = $('#height');
   const lock = $('#lock');
@@ -16,6 +16,12 @@
     file = f;
     widthIn.value = img.naturalWidth;
     heightIn.value = img.naturalHeight;
+    // A task page can preset a target width; only scale down, never up.
+    if (preset.width && img.naturalWidth > preset.width) {
+      lock.checked = true;
+      widthIn.value = preset.width;
+      heightIn.value = Math.max(1, Math.round(preset.width / ratio()));
+    }
     if (['image/png', 'image/webp'].includes(f.type)) $('#format').value = canEncode(f.type) ? f.type : 'image/png';
     $('#original').textContent = `Original: ${img.naturalWidth} × ${img.naturalHeight} px · ${formatBytes(f.size)}`;
     $('.dropzone').hidden = true;

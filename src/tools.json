@@ -267,6 +267,95 @@
       "description": "Encode or decode URLs and query strings online. Converts special characters to percent-encoding and breaks URLs into readable parts.",
       "lead": "Percent-encode text for URLs, decode encoded links, and break any URL into its parts and query parameters.",
       "scripts": []
+    },
+    {
+      "slug": "webp-to-jpg",
+      "base": "image-converter",
+      "category": "image",
+      "name": "WebP to JPG",
+      "icon": "🔄",
+      "title": "WebP to JPG Converter – Convert WebP Images to JPG Free",
+      "description": "Convert WebP images to JPG online for free. Batch convert WebP files saved from websites into JPG that opens everywhere. No upload, no signup.",
+      "lead": "Turn WebP images saved from websites into JPGs that open in any app. Convert one or many at once, right in your browser.",
+      "preset": {
+        "fields": {
+          "#format": "image/jpeg"
+        }
+      },
+      "scripts": []
+    },
+    {
+      "slug": "png-to-jpg",
+      "base": "image-converter",
+      "category": "image",
+      "name": "PNG to JPG",
+      "icon": "🔄",
+      "title": "PNG to JPG Converter – Convert PNG to JPG Online Free",
+      "description": "Convert PNG to JPG online for free. Make screenshots and graphics much smaller, with adjustable quality and batch conversion. Files stay on your device.",
+      "lead": "Shrink screenshots and PNG graphics by converting them to JPG. Choose the quality and convert several files at once.",
+      "preset": {
+        "fields": {
+          "#format": "image/jpeg"
+        }
+      },
+      "scripts": []
+    },
+    {
+      "slug": "jpg-to-png",
+      "base": "image-converter",
+      "category": "image",
+      "name": "JPG to PNG",
+      "icon": "🔄",
+      "title": "JPG to PNG Converter – Convert JPG to PNG Online Free",
+      "description": "Convert JPG images to PNG online for free. Get a lossless copy for editing, design tools and documents. Batch conversion, no upload required.",
+      "lead": "Convert JPG photos to lossless PNG for editing, design work and documents. Fast, free and private.",
+      "preset": {
+        "fields": {
+          "#format": "image/png"
+        }
+      },
+      "scripts": []
+    },
+    {
+      "slug": "compress-image-to-100kb",
+      "base": "image-compressor",
+      "category": "image",
+      "name": "Compress Image to 100 KB",
+      "icon": "🗜️",
+      "title": "Compress Image to 100 KB – Reduce JPG Size Under 100KB Free",
+      "description": "Compress any photo to under 100 KB online for free. Perfect for job portals, exam forms and government sites with strict upload limits. No upload.",
+      "lead": "Get any photo under 100 KB for forms and portals with strict upload limits. The best quality that fits is chosen automatically.",
+      "preset": {
+        "fields": {
+          "#target": "100"
+        }
+      },
+      "scripts": []
+    },
+    {
+      "slug": "resize-image-for-instagram",
+      "base": "image-resizer",
+      "category": "image",
+      "name": "Resize Image for Instagram",
+      "icon": "📐",
+      "title": "Resize Image for Instagram – 1080px Posts, Stories & Reels",
+      "description": "Resize photos for Instagram posts, stories and reels online for free. Scale to the ideal 1080 px width, keep the aspect ratio, and download instantly.",
+      "lead": "Scale your photos to Instagram's ideal 1080 px width so they look sharp in the feed, with the aspect ratio kept.",
+      "preset": {
+        "width": 1080
+      },
+      "scripts": []
+    },
+    {
+      "slug": "jpg-to-pdf",
+      "base": "image-to-pdf",
+      "category": "pdf",
+      "name": "JPG to PDF",
+      "icon": "📄",
+      "title": "JPG to PDF Converter – Convert JPG Images to PDF Free",
+      "description": "Convert JPG photos and scans to a PDF online for free. Combine multiple JPGs into one PDF, reorder pages and choose A4 or Letter. No upload.",
+      "lead": "Turn JPG photos and phone scans into a single PDF document. Reorder the pages, pick a page size and download.",
+      "scripts": []
     }
   ]
 }

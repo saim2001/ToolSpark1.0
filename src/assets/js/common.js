@@ -147,6 +147,13 @@
     webpOption.remove();
   }
 
+  // Task pages (e.g. "PNG to JPG") preset some of the tool's controls; see `preset` in tools.json.
+  const preset = window.TS_PRESET || {};
+  for (const [selector, value] of Object.entries(preset.fields || {})) {
+    const el = $(selector);
+    if (el) el.value = value;
+  }
+
   // Theme toggle
   const toggle = $('.theme-toggle');
   if (toggle) {
@@ -161,6 +168,6 @@
 
   window.TS = {
     $, $$, formatBytes, toast, copyText, download, dropzone, loadImage, canEncode, canvasToBlob, drawToCanvas, renameExt, escapeHtml, EXT,
-    openPdf, renderPdfPage, pdfLoadError,
+    openPdf, renderPdfPage, pdfLoadError, preset,
   };
 })();

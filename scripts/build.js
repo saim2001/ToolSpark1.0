@@ -36,6 +36,11 @@ const lastmod = (files) => files.map((f) => gitDates.get(f)).filter(Boolean).sor
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const categoryById = Object.fromEntries(categories.map((c) => [c.id, c]));
+// Task pages (e.g. "PNG to JPG") have a `base` tool whose interface they reuse with preset settings.
+const toolBySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
+const mainTools = tools.filter((t) => !t.base);
+const taskPages = tools.filter((t) => t.base);
+for (const t of taskPages) if (!toolBySlug[t.base]) throw new Error(`${t.slug}: unknown base tool ${t.base}`);
 
 function adUnit(slotKey) {
   const slot = site.adsense.slots[slotKey];
@@ -51,13 +56,13 @@ function toolCard(t) {
 </a>`;
 }
 
-function layout({ title, description, urlPath, body, scripts = [], jsonLd = null, noindex = false }) {
+function layout({ title, description, urlPath, body, scripts = [], jsonLd = null, noindex = false, preset = null }) {
   const canonical = siteUrl + urlPath;
   const adsHead = site.adsense.client
     ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.client}" crossorigin="anonymous"></script>`
     : '';
   const footerCats = categories
-    .map((c) => `<div><h3>${esc(c.name)}</h3><ul>${tools
+    .map((c) => `<div><h3>${esc(c.name)}</h3><ul>${mainTools
       .filter((t) => t.category === c.id)
       .map((t) => `<li><a href="/${t.slug}/">${esc(t.name)}</a></li>`)
       .join('')}</ul></div>`)
@@ -108,6 +113,7 @@ ${body}
     </div>
   </div>
 </footer>
+${preset ? `<script>window.TS_PRESET=${JSON.stringify(preset).replace(/</g, '\\u003c')}</script>` : ''}
 <script src="/assets/js/common.js"></script>
 ${scripts.map((s) => `<script src="${s}"></script>`).join('\n')}
 </body>
@@ -159,10 +165,15 @@ const home = `
   </div>
 </section>
 <div class="container">
+  ${taskPages.length ? `
+  <section class="category" id="popular">
+    <h2>⭐ Popular tasks</h2>
+    <div class="tool-grid">${taskPages.map(toolCard).join('')}</div>
+  </section>` : ''}
   ${categories.map((c) => `
   <section class="category" id="${c.id}">
     <h2>${c.icon} ${esc(c.name)}</h2>
-    <div class="tool-grid">${tools.filter((t) => t.category === c.id).map(toolCard).join('')}</div>
+    <div class="tool-grid">${mainTools.filter((t) => t.category === c.id).map(toolCard).join('')}</div>
   </section>`).join('')}
   <p class="no-results" id="no-results" hidden>No tools match your search.</p>
   <section class="features">
@@ -184,10 +195,19 @@ write('index.html', layout({
 for (const t of tools) {
   const src = path.join(SRC, 'tools', `${t.slug}.html`);
   if (!fs.existsSync(src)) throw new Error(`Missing tool content: ${src}`);
-  const [toolHtml, contentHtml = ''] = fill(fs.readFileSync(src, 'utf8')).split('<!-- content -->');
+  // A task page's file holds only its article; the interface comes from its base tool.
+  const base = t.base ? toolBySlug[t.base] : null;
+  const app = base || t;
+  const [toolHtml] = fill(fs.readFileSync(path.join(SRC, 'tools', `${app.slug}.html`), 'utf8')).split('<!-- content -->');
+  let contentHtml = fill(fs.readFileSync(src, 'utf8'));
+  if (!base) contentHtml = contentHtml.split('<!-- content -->')[1] || '';
+  const tasks = taskPages.filter((o) => o.base === t.slug);
+  if (tasks.length) {
+    contentHtml = `<p class="task-links"><strong>Popular uses:</strong> ${tasks.map((o) => `<a href="/${o.slug}/">${esc(o.name)}</a>`).join(' · ')}</p>\n${contentHtml}`;
+  }
   const cat = categoryById[t.category];
-  const related = tools.filter((o) => o.slug !== t.slug && o.category === t.category)
-    .concat(tools.filter((o) => o.category !== t.category))
+  const others = mainTools.filter((o) => o.slug !== t.slug && o !== base);
+  const related = [...(base ? [base] : []), ...others.filter((o) => o.category === t.category), ...others.filter((o) => o.category !== t.category)]
     .slice(0, 6);
 
   const body = `
@@ -212,7 +232,8 @@ for (const t of tools) {
     description: t.description,
     urlPath: `/${t.slug}/`,
     body,
-    scripts: [...t.scripts, `/assets/js/tools/${t.slug}.js`],
+    scripts: [...app.scripts, `/assets/js/tools/${app.slug}.js`],
+    preset: t.preset || null,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
@@ -225,7 +246,7 @@ for (const t of tools) {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   }));
-  sitemap.push({ loc: `/${t.slug}/`, priority: '0.9', date: lastmod([`src/tools/${t.slug}.html`]) });
+  sitemap.push({ loc: `/${t.slug}/`, priority: '0.9', date: lastmod([`src/tools/${t.slug}.html`, `src/tools/${app.slug}.html`]) });
 }
 
 // Static pages: first line is <!-- {"title": "...", "description": "..."} -->
