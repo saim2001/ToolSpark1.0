@@ -84,7 +84,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
@@ -149,9 +151,11 @@ function fill(html) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(SRC, 'assets'), path.join(OUT, 'assets'));
-for (const f of ['favicon.svg', '_headers']) {
+for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', '_headers']) {
   if (fs.existsSync(path.join(SRC, f))) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
+// Older iOS versions request this name without reading the page's <link> tags.
+fs.copyFileSync(path.join(SRC, 'apple-touch-icon.png'), path.join(OUT, 'apple-touch-icon-precomposed.png'));
 
 const sitemap = [{ loc: '/', priority: '1.0', date: lastmod(['src/tools.json']) }];
 
